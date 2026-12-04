@@ -8,9 +8,9 @@ window.I18N = {
     'hero.l1': 'Sunbula — a brand grown from a single grain',
     'hero.l2': "Trip Guide — Iraq's story, told as a journey",
     'hero.l3': 'Midad — coming soon',
-    'hero.cta': 'Open the issues',
-    'works.title': 'The Issues',
-    'works.sub': 'Each project is published as its own magazine. Open one, then scroll to turn the pages.',
+    'hero.cta': 'Open the notebook',
+    'works.title': 'The Notebook',
+    'works.sub': 'My projects live in this notebook. Open the cover, then drag a page corner or use the arrows to turn the pages. Tap any sticker to see the full identity.',
     'works.brand': 'Brand Identity', 'works.open': 'Open issue →', 'works.soon': 'Coming soon', 'works.soonBig': 'Coming soon',
     'works.sbFoot': 'Flour & gluten-free food', 'works.tgFoot': 'Name · Logo · Identity', 'works.mdFoot': 'Academic research platform',
     'works.sbName': 'Sunbula', 'works.mdName': 'Midad', 'works.inprog': 'In progress',
@@ -42,9 +42,9 @@ window.I18N = {
     'hero.l1': 'سنبلة — علامة نبتت من حبّة واحدة',
     'hero.l2': 'Trip Guide — حكاية العراق على شكل رحلة',
     'hero.l3': 'مِداد — قريباً',
-    'hero.cta': 'افتح الأعداد',
-    'works.title': 'الأعداد',
-    'works.sub': 'كل مشروع منشور كمجلة خاصة بيه. افتح وحدة وانزل بالسكرول حتى تنقلب الصفحات.',
+    'hero.cta': 'افتح الدفتر',
+    'works.title': 'الدفتر',
+    'works.sub': 'مشاريعي ساكنة بهالدفتر. افتح الغلاف، واسحب زاوية الصفحة أو استخدم الأسهم حتى تقلب. اضغط على أي ستكر حتى تشوف الهوية كاملة.',
     'works.brand': 'هوية بصرية', 'works.open': '← افتح العدد', 'works.soon': 'قريباً', 'works.soonBig': 'Coming soon',
     'works.sbFoot': 'طحين ومنتجات خالية من الغلوتين', 'works.tgFoot': 'الاسم · الشعار · الهوية', 'works.mdFoot': 'منصة بحث أكاديمي',
     'works.sbName': 'Sunbula', 'works.mdName': 'Midad', 'works.inprog': 'قيد العمل',
@@ -70,111 +70,137 @@ window.I18N = {
   }
 };
 
-/*
-  Page kinds: cover | text | palette | photo | duo | back
-  Every image listed in `gallery` opens in the lightbox.
-*/
-window.ISSUES = {
-  sunbula: {
-    no: '01',
-    name: { en: 'Sunbula', ar: 'سنبلة' },
-    theme: { accent: '#235a42', accent2: '#E3A92B', paper: '#F7F3E3' },
-    logo: 'assets/img/sb_logo.png',
-    gallery: [
-      { src: 'assets/sb/page01.jpg', en: 'Cover', ar: 'الغلاف' },
-      { src: 'assets/sb/page02.jpg', en: 'Why Sunbula?', ar: 'لماذا سنبلة؟' },
-      { src: 'assets/sb/page03.jpg', en: 'Vision & mission', ar: 'الرؤية والهدف' },
-      { src: 'assets/sb/page04.jpg', en: 'Inspiration & colour palette', ar: 'الإلهام ولوحة الألوان' },
-      { src: 'assets/sb/page05.jpg', en: 'The logo', ar: 'وصف الشعار' },
-      { src: 'assets/sb/page06.jpg', en: 'Typography', ar: 'الخطوط' },
-      { src: 'assets/sb/page07.jpg', en: 'Logo construction', ar: 'مراحل تكوين الشعار' },
-      { src: 'assets/sb/page08.jpg', en: 'Patterns', ar: 'الأنماط' },
-      { src: 'assets/sb/page09.jpg', en: 'Applications', ar: 'تطبيقات الشعار' },
-      { src: 'assets/sb/page10.jpg', en: 'Packaging', ar: 'التغليف' },
-      { src: 'assets/sb/sketch.jpg', en: 'First sketch', ar: 'السكيتش الأول' },
-      { src: 'assets/sb/moodboard.jpg', en: 'Moodboard', ar: 'لوحة الإلهام' },
-      { src: 'assets/sb/products.jpg', en: 'Product line', ar: 'خط المنتجات' },
-      { src: 'assets/sb/bags.jpg', en: 'Flour bags', ar: 'أكياس الطحين' },
-      { src: 'assets/sb/shop.jpg', en: 'Shop sign', ar: 'واجهة المحل' },
-      { src: 'assets/sb/truck.jpg', en: 'Delivery truck', ar: 'سيارة التوصيل' },
-      { src: 'assets/sb/billboard1.jpg', en: 'Building billboard', ar: 'إعلان على بناية' },
-      { src: 'assets/sb/billboard2.jpg', en: 'Roadside billboard', ar: 'لوحة إعلانية' }
-    ],
-    pages: [
-      { kind: 'cover', img: 'assets/sb/hands.jpg',
-        kicker: { en: 'Brand Identity — Flour & Gluten-Free Food', ar: 'هوية بصرية — طحين ومنتجات خالية من الغلوتين' },
-        lines: { en: ['Goodness starts from a single grain', 'Custom Arabic lettering', 'A palette grown in the fields'], ar: ['الخير يبدأ من سنبلة', 'خط عربي مخصّص', 'ألوان من قلب الحقل'] },
-        credit: { en: 'Designed by Ayat Salman with Rawnaq Nihad', ar: 'تصميم آيات سلمان ورونق نهاد' } },
-      { kind: 'text',
-        kicker: { en: 'The Story', ar: 'الحكاية' },
-        title: { en: 'Why Sunbula?', ar: 'لماذا سُنبلة؟' },
-        body: {
-          en: ['We take our essence from the ear of wheat — a symbol of goodness, growth and giving. From that meaning comes the vision: food that joins the honesty of nature with the needs of modern life, giving families food choices they can trust, with real care for quality and taste.',
-               'Vision — From a seed of goodness, the story of better food begins. Life starts with a single ear of wheat, and our responsibility goes beyond producing food: we grow trust, make better choices and help build a healthier, more sustainable food future.',
-               'Mission — To make healthy food a choice open to everyone, and to lead in flour and gluten-free products that join high quality, authentic taste and food safety.'],
-          ar: ['نستلهم جوهرنا من السنبلة بوصفها رمزًا للخير والنماء والعطاء. ومن هذه الدلالة تنطلق رؤيتنا لتقديم غذاء يجمع بين أصالة الطبيعة ومتطلبات الحياة الحديثة، ويمنح العائلات خيارات غذائية موثوقة، مع الاهتمام بالجودة والطعم.',
-               'رؤيتنا — من بذرة الخير تبدأ حكاية غذاء أفضل. نرى أن الحياة تبدأ من سنبلة، وأن مسؤوليتنا لا تقتصر على إنتاج الغذاء بل تمتد إلى زراعة الثقة وصناعة خيارات أفضل والمساهمة في مستقبل غذائي أكثر صحة واستدامة.',
-               'هدفنا — أن نجعل الغذاء الصحي خيارًا متاحًا للجميع، ونكون علامة رائدة في صناعة الطحين والمنتجات الخالية من الغلوتين، من خلال منتجات تجمع بين الجودة العالية والطعم الأصيل والأمان الغذائي.']
-        },
-        img: 'assets/sb/sketch.jpg', imgCap: { en: 'The first sketch', ar: 'السكيتش الأول' } },
-      { kind: 'palette',
-        kicker: { en: 'Identity System', ar: 'نظام الهوية' },
-        title: { en: 'Colour & Type', ar: 'الألوان والخطوط' },
-        note: { en: 'A palette taken from nature and the farm: beige for the warmth of flour and grain, green for life and growth, black for clarity and strength, white for purity and calm.', ar: 'لوحة ألوان مستوحاة من الطبيعة والبيئة الزراعية: البيج لدفء الطحين والحبوب، الأخضر للحياة والنمو، الأسود للقوة والوضوح، والأبيض للنقاء والهدوء.' },
-        swatches: [['#235A42', 'Deep Green'], ['#36845B', 'Field Green'], ['#FFECC2', 'Wheat Beige'], ['#000000', 'Black'], ['#FFFFFF', 'White']],
-        fonts: [['Tajawal', "'IBM Plex Sans Arabic', sans-serif", 'سنبلة · Sunbula'], ['Alyamama', "'Reem Kufi', sans-serif", 'الخير يبدأ من سنبلة']],
-        logoNote: { en: 'The word “Sunbula” is drawn in custom, flowing Arabic lettering with long horizontal strokes, beside a symmetrical ear of golden wheat.', ar: 'كُتبت كلمة «سنبلة» بخط عربي مخصص ذي طابع انسيابي يعتمد على امتدادات أفقية ومنحنيات متصلة، ويظهر رمز السنبلة يسار الكلمة من حبوب قمح ذهبية متناظرة.' } },
-      { kind: 'photo', img: 'assets/sb/page07.jpg', cap: { en: 'Logo construction — from sketch to final mark', ar: 'مراحل تكوين الشعار — من السكيتش إلى الشكل النهائي' }, fit: 'contain' },
-      { kind: 'duo', a: 'assets/sb/page08.jpg', b: 'assets/sb/products.jpg', cap: { en: 'Wheat patterns & the product line', ar: 'أنماط السنبلة وخط المنتجات' } },
-      { kind: 'photo', img: 'assets/sb/billboard2.jpg', cap: { en: '“Goodness starts from a single grain” — outdoor', ar: '«الخير يبدأ من سنبلة» — إعلان خارجي' } },
-      { kind: 'duo', a: 'assets/sb/shop.jpg', b: 'assets/sb/truck.jpg', cap: { en: 'Storefront & delivery', ar: 'الواجهة وسيارة التوصيل' } },
-      { kind: 'back' }
-    ]
-  },
-
-  tripguide: {
-    no: '02',
-    name: { en: 'Trip Guide', ar: 'Trip Guide' },
-    theme: { accent: '#053F5C', accent2: '#F7AD19', paper: '#F2EEE4' },
-    logo: 'assets/img/tg_logo.png',
-    gallery: [
-      { src: 'assets/tg/ishtar.jpg', en: 'Ishtar Gate', ar: 'بوابة عشتار' },
-      { src: 'assets/tg/arch.jpg', en: 'Malwiya through the arch', ar: 'الملوية من خلال القوس' },
-      { src: 'assets/tg/tower.jpg', en: 'Ishtar Gate at night', ar: 'بوابة عشتار ليلاً' },
-      { src: 'assets/tg/babylon.jpg', en: 'Babylon', ar: 'بابل' },
-      { src: 'assets/tg/moodboard.jpg', en: 'Moodboard', ar: 'لوحة الإلهام' },
-      { src: 'assets/tg/relief.jpg', en: 'Assyrian relief', ar: 'نقش آشوري' },
-      { src: 'assets/tg/mockup.jpg', en: 'App home screen', ar: 'الشاشة الرئيسية للتطبيق' },
-      { src: 'assets/img/tg_logo.png', en: 'The logo', ar: 'الشعار' }
-    ],
-    pages: [
-      { kind: 'cover', img: 'assets/tg/ishtar.jpg',
-        kicker: { en: 'Name · Logo · Brand Identity', ar: 'الاسم · الشعار · الهوية البصرية' },
-        lines: { en: ['Your guide to your journey', 'A paper plane over Mesopotamia', '3rd place — Culture & Tourism Hackathon'], ar: ['دليلك برحلتك', 'طائرة ورقية فوق بلاد الرافدين', 'المركز الثالث — هاكثون الثقافة والسياحة'] },
-        credit: { en: 'Name, logo & identity by Ayat Salman — Oct 2026', ar: 'الاسم والشعار والهوية: آيات سلمان — تشرين الأول ٢٠٢٦' } },
-      { kind: 'text',
-        kicker: { en: 'Brand Book', ar: 'دليل العلامة' },
-        title: { en: 'Vision, Mission, Values', ar: 'الرؤية، الهدف، القيم' },
-        body: {
-          en: ["Vision — To become a leading travel guide that connects people with Iraq's long history, its ancient civilisations and its cultural heritage, and inspires travellers to discover the stories, landmarks and hidden treasures that shape the country's identity.",
-               "Mission — To make exploring Iraq's historical and archaeological sites easier, more open and more enjoyable, through trusted guidance and meaningful travel experiences — a bridge between people and their heritage.",
-               'Values — Cultural heritage, authenticity and discovery; easy access, communication and trust; celebrating Iraq\'s history and keeping its identity alive, so that every historic destination becomes an inspiring experience open to all.'],
-          ar: ['الرؤية — أن نصبح دليلًا سياحيًا رائدًا يربط الناس بتاريخ العراق العريق وحضاراته القديمة وتراثه الثقافي، ويلهم المسافرين لاكتشاف القصص والمعالم والكنوز المخفية التي تشكّل هوية البلاد.',
-               'الهدف — جعل استكشاف المواقع التاريخية والأثرية في العراق أكثر سهولة وإتاحة ومتعة من خلال إرشادات موثوقة وتجارب سفر هادفة، وبناء جسر يربط الناس بتراثهم.',
-               'القيم — التراث الثقافي والأصالة والاكتشاف، وسهولة الوصول والتواصل والثقة، والاحتفاء بتاريخ العراق والحفاظ على هويته الثقافية، وجعل كل وجهة تاريخية تجربة ملهمة ومتاحة للجميع.']
-        },
-        img: 'assets/tg/relief.jpg', imgCap: { en: 'Assyrian relief — the brand\'s roots', ar: 'نقش آشوري — جذور العلامة' } },
-      { kind: 'palette',
-        kicker: { en: 'Identity System', ar: 'نظام الهوية' },
-        title: { en: 'Colour & Type', ar: 'الألوان والخطوط' },
-        note: { en: 'Deep and bright blues taken from the glazed bricks of the Ishtar Gate, with a warm saffron that echoes Iraqi sun and sandstone — the colour of the arrow that points the way.', ar: 'أزرق غامق وفاتح مأخوذ من طابوق بوابة عشتار المزجّج، ويا أصفر زعفراني دافئ يشبه شمس العراق وحجره — وهو لون السهم اللي يدلّك على الطريق.' },
-        swatches: [['#053F5C', 'Babylon Navy'], ['#429EBD', 'Ishtar Blue'], ['#9FE7F5', 'Sky'], ['#F7AD19', 'Saffron']],
-        fonts: [['Thmanyah Sans · ثمانية', "'Reem Kufi', sans-serif", 'دليلك برحلتك'], ['Trip guide', "'Jost', sans-serif", 'Your next trip is closer than you think']],
-        logoNote: { en: 'A paper plane shaped like a bird carries the name; a small saffron arrow becomes the dot of the “i” — a guide that always points forward.', ar: 'طائرة ورقية على شكل طير تحمل الاسم، وسهم زعفراني صغير يصير نقطة حرف الـ i — دليل يأشر دائماً للأمام.' } },
-      { kind: 'photo', img: 'assets/tg/moodboard.jpg', cap: { en: 'Moodboard — explore, discover, travel', ar: 'لوحة الإلهام — استكشف، اكتشف، سافر' } },
-      { kind: 'duo', a: 'assets/tg/arch.jpg', b: 'assets/tg/babylon.jpg', cap: { en: 'Samarra & Babylon — the places the brand speaks for', ar: 'سامراء وبابل — الأماكن اللي تحچي عنها العلامة' } },
-      { kind: 'photo', img: 'assets/tg/mockup.jpg', fit: 'contain', cap: { en: 'The identity in the app', ar: 'الهوية داخل التطبيق' } },
-      { kind: 'back' }
-    ]
-  }
+/* Full identity galleries (opened from any sticker) */
+window.GALLERIES = {
+  sunbula: [
+    { src: 'assets/sb/page01.jpg', en: 'Cover', ar: 'الغلاف' },
+    { src: 'assets/sb/page02.jpg', en: 'Why Sunbula?', ar: 'لماذا سنبلة؟' },
+    { src: 'assets/sb/page03.jpg', en: 'Vision & mission', ar: 'الرؤية والهدف' },
+    { src: 'assets/sb/page04.jpg', en: 'Inspiration & colour palette', ar: 'الإلهام ولوحة الألوان' },
+    { src: 'assets/sb/page05.jpg', en: 'The logo', ar: 'وصف الشعار' },
+    { src: 'assets/sb/page06.jpg', en: 'Typography', ar: 'الخطوط' },
+    { src: 'assets/sb/page07.jpg', en: 'Logo construction', ar: 'مراحل تكوين الشعار' },
+    { src: 'assets/sb/page08.jpg', en: 'Patterns', ar: 'الأنماط' },
+    { src: 'assets/sb/page09.jpg', en: 'Applications', ar: 'تطبيقات الشعار' },
+    { src: 'assets/sb/page10.jpg', en: 'Packaging', ar: 'التغليف' },
+    { src: 'assets/sb/hands.jpg', en: 'A handful of grain', ar: 'حفنة حبوب' },
+    { src: 'assets/sb/sketch.jpg', en: 'First sketch', ar: 'السكيتش الأول' },
+    { src: 'assets/sb/logo-cream.jpg', en: 'The logo', ar: 'الشعار' },
+    { src: 'assets/sb/moodboard.jpg', en: 'Moodboard', ar: 'لوحة الإلهام' },
+    { src: 'assets/sb/products.jpg', en: 'Product line', ar: 'خط المنتجات' },
+    { src: 'assets/sb/bags.jpg', en: 'Flour bags', ar: 'أكياس الطحين' },
+    { src: 'assets/sb/shop.jpg', en: 'Shop sign', ar: 'واجهة المحل' },
+    { src: 'assets/sb/truck.jpg', en: 'Delivery truck', ar: 'سيارة التوصيل' },
+    { src: 'assets/sb/billboard1.jpg', en: 'Building billboard', ar: 'إعلان على بناية' },
+    { src: 'assets/sb/billboard2.jpg', en: 'Roadside billboard', ar: 'لوحة إعلانية' }
+  ],
+  tripguide: [
+    { src: 'assets/img/tg_logo.png', en: 'The logo', ar: 'الشعار' },
+    { src: 'assets/tg/ishtar.jpg', en: 'Ishtar Gate', ar: 'بوابة عشتار' },
+    { src: 'assets/tg/arch.jpg', en: 'Malwiya through the arch', ar: 'الملوية من خلال القوس' },
+    { src: 'assets/tg/tower.jpg', en: 'Ishtar Gate at night', ar: 'بوابة عشتار ليلاً' },
+    { src: 'assets/tg/babylon.jpg', en: 'Babylon', ar: 'بابل' },
+    { src: 'assets/tg/moodboard.jpg', en: 'Moodboard', ar: 'لوحة الإلهام' },
+    { src: 'assets/tg/relief.jpg', en: 'Assyrian relief', ar: 'نقش آشوري' },
+    { src: 'assets/tg/mockup.jpg', en: 'App home screen', ar: 'الشاشة الرئيسية للتطبيق' }
+  ]
 };
+
+/*
+  The notebook. One entry per page; index 0 is the front cover, the last is the back cover.
+  Pages 1–2, 3–4 … sit side by side as spreads. Positions are % of the page.
+  item types: title · text · sticker (g = gallery) · swatches · tag · hand
+*/
+window.NOTEBOOK = [
+  { kind: 'cover' },
+  { kind: 'endpaper' },
+  { kind: 'belongs' },
+
+  /* ---- Sunbula, spread 1 ---- */
+  { kind: 'page', items: [
+    { t: 'title', x: 7, y: 5, en: 'Sunbula', ar: 'سنبلة' },
+    { t: 'tag', x: 8, y: 20, en: 'Brand identity · flour & gluten-free food', ar: 'هوية بصرية · طحين ومنتجات خالية من الغلوتين' },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/hands.jpg', x: 55, y: 6, w: 38, r: 5, tape: 1 },
+    { t: 'text', x: 8, y: 28, w: 44,
+      en: 'We take our essence from the ear of wheat — a symbol of goodness, growth and giving. Sunbula brings the honesty of nature to modern tables: food families can trust, made with care for quality and taste.',
+      ar: 'نستلهم جوهرنا من السنبلة بوصفها رمزًا للخير والنماء والعطاء. سنبلة تجمع أصالة الطبيعة ومتطلبات الحياة الحديثة، وتمنح العائلات خيارات غذائية موثوقة مع الاهتمام بالجودة والطعم.' },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/sketch.jpg', x: 9, y: 58, w: 38, r: -6 },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/logo-cream.jpg', x: 50, y: 52, w: 42, r: 3, tape: 1 },
+    { t: 'hand', x: 12, y: 90, en: 'first sketch → final mark', ar: 'من السكيتش إلى الشعار' }
+  ]},
+  { kind: 'page', items: [
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/moodboard.jpg', x: 7, y: 6, w: 50, r: -3, tape: 1 },
+    { t: 'text', x: 62, y: 7, w: 31,
+      en: 'Vision — from a seed of goodness, the story of better food begins.\n\nMission — make healthy food a choice open to everyone, and lead in flour and gluten-free products.',
+      ar: 'الرؤية — من بذرة الخير تبدأ حكاية غذاء أفضل.\n\nالهدف — أن نجعل الغذاء الصحي خيارًا متاحًا للجميع، ونكون علامة رائدة في الطحين والمنتجات الخالية من الغلوتين.' },
+    { t: 'swatches', x: 8, y: 47, w: 46, c: ['#235A42', '#36845B', '#FFECC2', '#000000', '#FFFFFF'] },
+    { t: 'text', x: 8, y: 60, w: 40,
+      en: 'Beige for the warmth of flour, greens for life and growth, black for strength, white for calm. Type: Tajawal & Alyamama.',
+      ar: 'البيج لدفء الطحين، الأخضر للحياة والنمو، الأسود للقوة، والأبيض للهدوء. الخطوط: تجوال واليمامة.' },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/products.jpg', x: 52, y: 50, w: 42, r: 4 },
+    { t: 'hand', x: 10, y: 88, en: 'with Rawnaq Nihad', ar: 'ويا رونق نهاد' }
+  ]},
+
+  /* ---- Sunbula, spread 2 ---- */
+  { kind: 'page', items: [
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/page07.jpg', x: 6, y: 6, w: 62, r: -2, tape: 1 },
+    { t: 'text', x: 8, y: 50, w: 36,
+      en: 'The word “Sunbula” is drawn in custom, flowing Arabic lettering with long horizontal strokes, beside a symmetrical ear of golden wheat.',
+      ar: 'كُتبت كلمة «سنبلة» بخط عربي مخصص ذي طابع انسيابي يعتمد على امتدادات أفقية، ويظهر بجانبها رمز سنبلة من حبوب قمح ذهبية متناظرة.' },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/page08.jpg', x: 44, y: 48, w: 50, r: 4 },
+    { t: 'hand', x: 50, y: 88, en: 'patterns from the grain', ar: 'أنماط من الحبّة' }
+  ]},
+  { kind: 'page', items: [
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/billboard2.jpg', x: 7, y: 5, w: 46, r: 2, tape: 1 },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/shop.jpg', x: 52, y: 14, w: 41, r: -4 },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/truck.jpg', x: 6, y: 47, w: 46, r: -3 },
+    { t: 'sticker', g: 'sunbula', src: 'assets/sb/bags.jpg', x: 50, y: 50, w: 43, r: 5, tape: 1 },
+    { t: 'hand', x: 10, y: 88, en: '“goodness starts from a grain”', ar: '«الخير يبدأ من سنبلة»' }
+  ]},
+
+  /* ---- Trip Guide, spread 1 ---- */
+  { kind: 'page', items: [
+    { t: 'title', x: 7, y: 5, en: 'Trip Guide', ar: 'دليلك برحلتك' },
+    { t: 'tag', x: 8, y: 20, en: 'Name · logo · brand identity — Oct 2026', ar: 'الاسم · الشعار · الهوية — تشرين الأول ٢٠٢٦' },
+    { t: 'text', x: 8, y: 28, w: 42,
+      en: "Vision — a leading travel guide that connects people with Iraq's long history and ancient civilisations, and inspires travellers to find the stories and hidden treasures that shape the country.",
+      ar: 'الرؤية — أن نصبح دليلًا سياحيًا رائدًا يربط الناس بتاريخ العراق العريق وحضاراته القديمة، ويلهم المسافرين لاكتشاف القصص والكنوز المخفية التي تشكّل هوية البلاد.' },
+    { t: 'sticker', g: 'tripguide', src: 'assets/tg/ishtar.jpg', x: 55, y: 5, w: 36, r: 4, tape: 1 },
+    { t: 'sticker', g: 'tripguide', src: 'assets/tg/arch.jpg', x: 9, y: 58, w: 34, r: -5 },
+    { t: 'sticker', g: 'tripguide', src: 'assets/img/tg_logo.png', x: 46, y: 66, w: 48, r: 2, pad: 1 },
+    { t: 'hand', x: 50, y: 88, en: 'a paper plane over Mesopotamia', ar: 'طائرة ورقية فوق بلاد الرافدين' }
+  ]},
+  { kind: 'page', items: [
+    { t: 'sticker', g: 'tripguide', src: 'assets/tg/moodboard.jpg', x: 6, y: 6, w: 56, r: -2, tape: 1 },
+    { t: 'text', x: 66, y: 7, w: 28,
+      en: 'Mission — make Iraq\'s historic and archaeological sites easier and more joyful to explore, through trusted guidance.',
+      ar: 'الهدف — جعل استكشاف المواقع التاريخية والأثرية في العراق أسهل وأمتع من خلال إرشادات موثوقة.' },
+    { t: 'swatches', x: 8, y: 48, w: 44, c: ['#053F5C', '#429EBD', '#9FE7F5', '#F7AD19'] },
+    { t: 'text', x: 8, y: 61, w: 40,
+      en: 'Blues from the glazed bricks of the Ishtar Gate, with a saffron arrow that always points forward. Type: Thmanyah Sans.',
+      ar: 'أزرق من طابوق بوابة عشتار المزجّج، ويا سهم زعفراني يأشر دائماً للأمام. الخط: ثمانية.' },
+    { t: 'sticker', g: 'tripguide', src: 'assets/tg/relief.jpg', x: 56, y: 46, w: 36, r: 5 },
+    { t: 'hand', x: 10, y: 88, en: '3rd place — Culture & Tourism Hackathon', ar: 'المركز الثالث — هاكثون الثقافة والسياحة' }
+  ]},
+
+  /* ---- Trip Guide, spread 2 ---- */
+  { kind: 'page', items: [
+    { t: 'sticker', g: 'tripguide', src: 'assets/tg/tower.jpg', x: 8, y: 6, w: 36, r: -3, tape: 1 },
+    { t: 'sticker', g: 'tripguide', src: 'assets/tg/babylon.jpg', x: 46, y: 12, w: 47, r: 3 },
+    { t: 'text', x: 8, y: 62, w: 40,
+      en: 'Values — cultural heritage, authenticity and discovery; easy access, communication and trust.',
+      ar: 'القيم — التراث الثقافي والأصالة والاكتشاف، وسهولة الوصول والتواصل والثقة.' },
+    { t: 'hand', x: 52, y: 70, en: 'Babylon · Samarra · Nineveh', ar: 'بابل · سامراء · نينوى' }
+  ]},
+  { kind: 'page', items: [
+    { t: 'sticker', g: 'tripguide', src: 'assets/tg/mockup.jpg', x: 7, y: 10, w: 86, r: -1.5, tape: 1 },
+    { t: 'text', x: 10, y: 66, w: 52,
+      en: 'The identity carried into the app: the plane icon, the bright blue “guide” and the saffron arrow on every screen.',
+      ar: 'الهوية داخل التطبيق: أيقونة الطائرة، وكلمة guide بالأزرق الفاتح، والسهم الزعفراني بكل شاشة.' },
+    { t: 'hand', x: 52, y: 88, en: 'your guide to your journey', ar: 'دليلك برحلتك' }
+  ]},
+
+  { kind: 'continued' },
+  { kind: 'contact' },
+  { kind: 'back' }
+];

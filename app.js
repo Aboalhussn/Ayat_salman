@@ -1,29 +1,31 @@
 (function () {
   'use strict';
-  var I18N = window.I18N, ISSUES = window.ISSUES;
+  var I18N = window.I18N, NB = window.NOTEBOOK, GAL = window.GALLERIES;
   var root = document.documentElement;
   var lang = 'en';
-  try { lang = localStorage.getItem('ayat-lang') || (navigator.language || '').slice(0, 2) === 'ar' && 'ar' || 'en'; } catch (e) {}
+  try { lang = localStorage.getItem('ayat-lang') || ((navigator.language || '').slice(0, 2) === 'ar' ? 'ar' : 'en'); } catch (e) {}
 
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
   function t(key) { return (I18N[lang] && I18N[lang][key]) || I18N.en[key] || ''; }
-  function L(obj) { return obj ? (obj[lang] != null ? obj[lang] : obj.en) : ''; }
+  function L(o) { return o ? (o[lang] != null ? o[lang] : o.en) : ''; }
+  var AR = function () { return lang === 'ar'; };
+  var IC = {"wa": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3.2a8.8 8.8 0 0 0-7.6 13.2L3.2 20.8l4.5-1.2A8.8 8.8 0 1 0 12 3.2Z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M9.1 8.2c.3-.6.6-.6.9-.6h.6c.2 0 .4.1.5.4l.8 1.9c.1.3 0 .5-.1.7l-.5.6c-.1.2-.2.4 0 .6.6 1 1.4 1.8 2.4 2.4.2.1.4.1.6-.1l.6-.6c.2-.2.4-.2.7-.1l1.8.9c.3.1.4.3.4.5 0 .9-.6 1.8-1.6 2-.8.2-2.1.1-3.9-1-1.6-1-3-2.6-3.6-3.9-.6-1.3-.4-2.4-.2-2.9Z\" fill=\"currentColor\"/></svg>", "ig": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"12\" cy=\"12\" r=\"4\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><circle cx=\"17.3\" cy=\"6.8\" r=\"1.1\" fill=\"currentColor\"/></svg>", "li": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3.5\" y=\"3.5\" width=\"17\" height=\"17\" rx=\"3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M8 10.5v6M8 7.6v.2M11.5 16.5v-6m0 2.6c0-1.6 1-2.7 2.4-2.7s2.1.9 2.1 2.6v3.5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\"/></svg>", "mail": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"5.5\" width=\"18\" height=\"13\" rx=\"2\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/><path d=\"M3.5 7l8.5 6.2L20.5 7\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>", "cv": "<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M6 3h8l4 4v14H6z\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\" stroke-linejoin=\"round\"/><path d=\"M14 3v4h4M12 10v7m-3-3 3 3 3-3\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg>"};
 
   /* ---------- language ---------- */
-  function applyLang() {
+  function applyLang(first) {
     root.lang = lang;
-    root.dir = lang === 'ar' ? 'rtl' : 'ltr';
+    root.dir = AR() ? 'rtl' : 'ltr';
     document.querySelectorAll('[data-i18n]').forEach(function (el) {
       var v = t(el.getAttribute('data-i18n'));
       if (v) el.textContent = v;
     });
-    document.title = lang === 'ar' ? 'آيات سلمان — مصممة جرافيك' : 'Ayat Salman — Graphic Designer';
+    document.title = AR() ? 'آيات سلمان — مصممة جرافيك' : 'Ayat Salman — Graphic Designer';
     try { localStorage.setItem('ayat-lang', lang); } catch (e) {}
-    if (current) renderBook(current, page, true);
+    if (!first) buildBook(book ? book.getCurrentPageIndex() : 0);
     if (lbOpen) showLb(lbIndex);
   }
   document.getElementById('langBtn').addEventListener('click', function () {
-    lang = lang === 'ar' ? 'en' : 'ar';
+    lang = AR() ? 'en' : 'ar';
     applyLang();
   });
 
@@ -35,7 +37,6 @@
     nav.classList.toggle('hide', y > lastY && y > 300);
     lastY = y;
   }, { passive: true });
-
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (entries) {
     entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
   }, { threshold: .12 }) : null;
@@ -44,211 +45,148 @@
     if (io) io.observe(el); else el.classList.add('in');
   });
 
-  /* ---------- magazine pages ---------- */
-  function head(issue, n) {
-    return '<div class="pg-head"><span>' + esc(L(issue.name)) + '</span><span>' + (lang === 'ar' ? 'العدد ' : 'Issue ') + issue.no + '</span></div>';
+  /* ---------- notebook pages ---------- */
+  function pos(it) {
+    var side = AR() ? 'right' : 'left';
+    return side + ':' + it.x + '%;top:' + it.y + '%;' + (it.w ? 'width:' + it.w + '%;' : '');
   }
-  function foot(issue, n, total) {
-    return '<div class="pg-foot"><span>Ayat Salman</span><span>' + String(n).padStart(2, '0') + ' / ' + String(total).padStart(2, '0') + '</span></div>';
-  }
-  function zimg(src, cls, alt) {
-    return '<img class="zoom ' + (cls || '') + '" src="' + src + '" data-src="' + src + '" alt="' + esc(alt || '') + '" loading="lazy" draggable="false">';
-  }
-
-  function pageHTML(issue, p, n, total) {
-    var name = L(issue.name), arTitle = lang === 'ar' && issue.name.ar !== issue.name.en;
-    switch (p.kind) {
-      case 'cover':
-        var lines = L(p.lines).map(function (x) { return '<span>' + esc(x) + '</span>'; }).join('');
-        var tsz = name.length > 8 ? ' style="font-size:19cqw;white-space:nowrap;top:21cqw"' : '';
-        var tszF = name.length > 8 ? ' style="font-size:19cqw;white-space:nowrap;top:21cqw;clip-path:inset(15.8cqw 15% 0 15%)"' : '';
-        return '<div class="cv-head"><span>Ayat Salman</span><span>' + (lang === 'ar' ? 'العدد ' : 'Issue ') + issue.no + '</span><span>2026</span></div>' +
-          '<div class="cv-title' + (arTitle ? ' ar' : '') + '"' + tsz + ' aria-hidden="true">' + esc(name) + '</div>' +
-          zimg(p.img, 'cv-img', name) +
-          '<div class="cv-title-front' + (arTitle ? ' ar' : '') + '"' + tszF + ' aria-hidden="true">' + esc(name) + '</div>' +
-          '<div class="cv-kicker">' + esc(L(p.kicker)) + '</div>' +
-          '<div class="cv-lines">' + lines + '</div>' +
-          '<img class="cv-logo zoom" src="' + issue.logo + '" data-src="' + issue.logo + '" alt="' + esc(name) + ' logo">' +
-          '<div class="cv-credit"><span>' + esc(L(p.credit)) + '</span><span>' + (lang === 'ar' ? 'هوية بصرية' : 'Brand Identity') + '</span></div>';
+  function item(it) {
+    switch (it.t) {
+      case 'title':
+        return '<h3 class="nb-title' + (AR() ? ' ar' : '') + '" style="' + pos(it) + '">' + esc(L(it)) + '</h3>';
+      case 'tag':
+        return '<span class="nb-tag" style="' + pos(it) + '">' + esc(L(it)) + '</span>';
       case 'text':
-        var paras = L(p.body).map(function (x) {
-          var m = x.match(/^(.+?) — ([\s\S]*)$/);
-          return '<p>' + (m && m[1].length < 14 ? '<b>' + esc(m[1]) + ' — </b>' + esc(m[2]) : esc(x)) + '</p>';
-        }).join('');
-        return '<div class="pg">' + head(issue) +
-          '<div style="margin-top:4cqw"><div class="k">' + esc(L(p.kicker)) + '</div><h3 class="h">' + esc(L(p.title)) + '</h3></div>' +
-          '<div class="tx-body">' + paras + '</div>' +
-          (p.img ? '<figure class="tx-fig">' + zimg(p.img, '', L(p.imgCap)) + '<figcaption>' + esc(L(p.imgCap)) + '</figcaption></figure>' : '') +
-          foot(issue, n, total) + '</div>';
-      case 'palette':
-        var sw = p.swatches.map(function (s) {
-          var light = /^#(F|E|D|C|9)/i.test(s[0]);
-          return '<div style="background:' + s[0] + ';color:' + (light ? '#16130F' : '#fff') + '"><b>' + s[1] + '</b><span>' + s[0] + '</span></div>';
-        }).join('');
-        var fonts = p.fonts.map(function (f) {
-          return '<div><small>' + esc(f[0]) + '</small><span style="font-family:' + f[1] + '">Aa أب</span><em style="font-family:' + f[1] + '">' + esc(f[2]) + '</em></div>';
-        }).join('');
-        return '<div class="pg">' + head(issue) +
-          '<div style="margin-top:4cqw"><div class="k">' + esc(L(p.kicker)) + '</div><h3 class="h">' + esc(L(p.title)) + '</h3></div>' +
-          '<p class="pl-note">' + esc(L(p.note)) + '</p>' +
-          '<div class="sw">' + sw + '</div>' +
-          '<div class="fonts">' + fonts + '</div>' +
-          '<div class="lg-row">' + zimg(issue.logo, '', name + ' logo') + '<p>' + esc(L(p.logoNote)) + '</p></div>' +
-          foot(issue, n, total) + '</div>';
-      case 'photo':
-        if (p.fit === 'contain') {
-          return '<div class="ph">' + head(issue) + '<div style="height:3cqw"></div>' + zimg(p.img, 'ph-img contain', L(p.cap)) +
-            '<p class="cap">' + esc(L(p.cap)) + '</p>' + foot(issue, n, total) + '</div>';
-        }
-        return zimg(p.img, 'ph-full', L(p.cap)) + '<span class="ph-no">' + String(n).padStart(2, '0') + '</span><p class="ph-cap">' + esc(L(p.cap)) + '</p>';
-      case 'duo':
-        return '<div class="ph">' + head(issue) + '<div class="duo">' + zimg(p.a, '', L(p.cap)) + zimg(p.b, '', L(p.cap)) + '</div>' +
-          '<p class="cap">' + esc(L(p.cap)) + '</p>' + foot(issue, n, total) + '</div>';
-      case 'back':
-        var other = Object.keys(ISSUES).filter(function (k) { return k !== current; })[0];
-        return '<div class="bk"><div class="sun2"></div><h3>' + (lang === 'ar' ? 'شكراً للقراءة' : 'Thanks for reading') + '</h3>' +
-          '<p>' + (lang === 'ar' ? 'آيات سلمان — مصممة جرافيك، بغداد' : 'Ayat Salman — Graphic Designer, Baghdad') + '</p>' +
-          '<div class="bk-actions">' +
-          '<button type="button" data-act="gallery">' + (lang === 'ar' ? 'كل صور الهوية' : 'Full identity') + '</button>' +
-          (other ? '<button type="button" data-act="next-issue" data-to="' + other + '">' + (lang === 'ar' ? 'العدد التالي' : 'Next issue') + '</button>' : '') +
-          '<a href="https://wa.me/9647772267573" target="_blank" rel="noopener">' + (lang === 'ar' ? 'تواصل' : 'Get in touch') + '</a>' +
-          '</div></div>';
+        return '<p class="nb-text" style="' + pos(it) + '">' + esc(L(it)).replace(/\n/g, '<br>') + '</p>';
+      case 'hand':
+        return '<span class="nb-hand" style="' + pos(it) + '">' + esc(L(it)) + '</span>';
+      case 'swatches':
+        return '<div class="nb-sw" style="' + pos(it) + '">' + it.c.map(function (c, i) {
+          return '<span style="background:' + c + ';transform:rotate(' + ((i % 2 ? 1 : -1) * (2 + i)) + 'deg)"><em>' + c + '</em></span>';
+        }).join('') + '</div>';
+      case 'sticker':
+        var g = GAL[it.g] || [], cap = '';
+        g.forEach(function (x) { if (x.src === it.src) cap = L(x); });
+        return '<button type="button" class="nb-sticker' + (it.pad ? ' pad' : '') + '" data-g="' + it.g + '" data-src="' + it.src + '" aria-label="' + esc(cap || 'Open image') + '" style="' + pos(it) + 'transform:rotate(' + it.r + 'deg)">' +
+          (it.tape ? '<i class="tape" aria-hidden="true"></i>' : '') +
+          '<img src="' + it.src + '" alt="" loading="lazy" draggable="false"></button>';
     }
     return '';
   }
 
-  /* ---------- reader ---------- */
-  var reader = document.getElementById('reader'), book = document.getElementById('book');
-  var prevBtn = document.getElementById('prevPage'), nextBtn = document.getElementById('nextPage');
-  var current = null, page = 0, leaves = [], busy = false, lastFocus = null;
-
-  function renderBook(key, at, keep) {
-    var issue = ISSUES[key];
-    current = key;
-    var total = issue.pages.length;
-    book.style.setProperty('--ma', issue.theme.accent);
-    book.style.setProperty('--ma2', issue.theme.accent2);
-    book.style.setProperty('--mp', issue.theme.paper);
-    book.innerHTML = issue.pages.map(function (p, i) {
-      return '<div class="leaf" data-i="' + i + '"><div class="page">' + pageHTML(issue, p, i + 1, total) + '</div></div>';
-    }).join('');
-    leaves = Array.prototype.slice.call(book.children);
-    page = at || 0;
-    layout(true);
-    document.getElementById('readerTitle').textContent = L(issue.name) + ' — ' + (lang === 'ar' ? 'العدد ' : 'Issue ') + issue.no;
+  function pageHTML(p, i, total) {
+    var num = '<span class="nb-num">' + i + '</span>';
+    switch (p.kind) {
+      case 'cover':
+        return '<div class="nb-page nb-cover" data-density="hard"><div class="cover-in">' +
+          '<img class="cover-art" src="assets/img/cover.jpg" alt="" draggable="false">' +
+          '<div class="cover-label label-a"><img src="assets/img/logo-full.png" alt="Ayat Salman — Graphic Designer" draggable="false">' +
+          '<span class="cl-line">' + (AR() ? 'آيات سلمان — دفتر الأعمال ٢٠٢٦' : 'Portfolio Notebook — 2026') + '</span></div>' +
+          '<div class="cover-label label-b"><span>' + (AR() ? 'هوية · شعار · محتوى بصري' : 'Brand · Logo · Visual content') + '</span></div>' +
+          '<span class="cover-open">' + (AR() ? 'اسحب الزاوية أو اضغط ← لفتح الدفتر' : 'Drag the corner or press → to open') + '</span>' +
+          '</div></div>';
+      case 'back':
+        return '<div class="nb-page nb-cover nb-backcover" data-density="hard"><div class="cover-in">' +
+          '<img class="cover-art" src="assets/img/cover.jpg" alt="" draggable="false">' +
+          '<div class="cover-label label-c"><img src="assets/img/logo-mark.png" alt="" draggable="false"><span>آيات سلمان · Ayat Salman</span></div>' +
+          '</div></div>';
+      case 'endpaper':
+        return '<div class="nb-page nb-endpaper"><div class="ep-in"></div></div>';
+      case 'belongs':
+        return '<div class="nb-page"><div class="pg-in">' +
+          '<span class="nb-tag" style="' + pos({ x: 10, y: 10 }) + '">' + (AR() ? 'هذا الدفتر يعود إلى' : 'This notebook belongs to') + '</span>' +
+          '<h3 class="nb-title' + (AR() ? ' ar' : '') + '" style="' + pos({ x: 9, y: 15 }) + '">' + (AR() ? 'آيات سلمان' : 'Ayat Salman') + '</h3>' +
+          '<ol class="nb-toc" style="' + pos({ x: 10, y: 42, w: 80 }) + '">' +
+          '<li><span>' + (AR() ? 'سنبلة — هوية بصرية' : 'Sunbula — brand identity') + '</span><i></i><b>03</b></li>' +
+          '<li><span>' + (AR() ? 'Trip Guide — الاسم والشعار والهوية' : 'Trip Guide — name, logo & identity') + '</span><i></i><b>07</b></li>' +
+          '<li><span>' + (AR() ? 'يتبع…' : 'To be continued…') + '</span><i></i><b>11</b></li>' +
+          '</ol>' +
+          '<button type="button" class="nb-sticker pad" data-g="sunbula" data-src="assets/sb/logo-cream.jpg" aria-label="Sunbula logo" style="' + pos({ x: 12, y: 66, w: 34 }) + 'transform:rotate(-5deg)"><img src="assets/sb/logo-cream.jpg" alt="" draggable="false"></button>' +
+          '<button type="button" class="nb-sticker pad" data-g="tripguide" data-src="assets/img/tg_logo.png" aria-label="Trip Guide logo" style="' + pos({ x: 52, y: 70, w: 38 }) + 'transform:rotate(4deg)"><i class="tape" aria-hidden="true"></i><img src="assets/img/tg_logo.png" alt="" draggable="false"></button>' +
+          num + '</div></div>';
+      case 'continued':
+        return '<div class="nb-page"><div class="pg-in">' +
+          '<h3 class="nb-title' + (AR() ? ' ar' : '') + '" style="' + pos({ x: 9, y: 30 }) + '">' + (AR() ? 'يتبع…' : 'To be continued…') + '</h3>' +
+          '<p class="nb-text" style="' + pos({ x: 10, y: 50, w: 70 }) + '">' + (AR() ? 'صفحات جديدة قيد الرسم — هويات بصرية جديدة بالطريق.' : 'New pages are being drawn — more identities are on the way.') + '</p>' +
+          '<img class="nb-doodle" src="assets/img/logo-mark.png" alt="" style="' + pos({ x: 30, y: 66, w: 40 }) + '" draggable="false">' +
+          num + '</div></div>';
+      case 'contact':
+        return '<div class="nb-page"><div class="pg-in">' +
+          '<span class="nb-tag" style="' + pos({ x: 10, y: 10 }) + '">' + (AR() ? 'رسالة إلى المصممة' : 'A note to the designer') + '</span>' +
+          '<h3 class="nb-title' + (AR() ? ' ar' : '') + '" style="' + pos({ x: 9, y: 15 }) + '">' + (AR() ? 'خلّينا نحچي' : "Let's talk") + '</h3>' +
+          '<div class="nb-links" style="' + pos({ x: 10, y: 42, w: 80 }) + '">' +
+          '<a href="https://wa.me/9647772267573" target="_blank" rel="noopener"><i class="nbi">' + IC.wa + '</i>' + (AR() ? 'واتساب' : 'WhatsApp') + ' <em dir="ltr">0777 226 7573</em></a>' +
+          '<a href="https://www.instagram.com/fullmond_" target="_blank" rel="noopener"><i class="nbi">' + IC.ig + '</i>Instagram <em dir="ltr">@fullmond_</em></a>' +
+          '<a href="https://www.linkedin.com/in/ayat-salman-0b1a9b446" target="_blank" rel="noopener"><i class="nbi">' + IC.li + '</i>LinkedIn <em dir="ltr">Ayat Salman</em></a>' +
+          '<a href="assets/Ayat_Salman_Hassun_CV.pdf" download><i class="nbi">' + IC.cv + '</i>' + (AR() ? 'السيرة الذاتية' : 'Curriculum vitae') + ' <em>PDF ↓</em></a>' +
+          '</div>' + num + '</div></div>';
+      default:
+        return '<div class="nb-page"><div class="pg-in">' + p.items.map(item).join('') + num + '</div></div>';
+    }
   }
 
-  function layout(instant) {
-    var n = leaves.length;
-    leaves.forEach(function (leaf, i) {
-      if (instant) leaf.style.transition = 'none';
-      leaf.classList.toggle('turned', i < page);
-      leaf.style.visibility = i < page ? 'hidden' : '';
-      leaf.style.zIndex = i < page ? i : n - i + n;
-      leaf.setAttribute('aria-hidden', i === page ? 'false' : 'true');
-      leaf.inert = i !== page;
-      if (instant) { void leaf.offsetWidth; leaf.style.transition = ''; }
+  var host = document.getElementById('nbHost'), shift = document.getElementById('nbShift');
+  var book = null, count = document.getElementById('nbCount');
+
+  function place(i) {
+    var n = NB.length, portrait = book && book.getOrientation && book.getOrientation() === 'portrait';
+    var x = 0;
+    if (!portrait) { if (i === 0) x = -25; else if (i >= n - 1) x = 25; }
+    shift.style.transform = 'translateX(' + x + '%)';
+    shift.classList.toggle('closed', i === 0);
+    var label = i === 0 ? (AR() ? 'الغلاف' : 'Cover') : i >= n - 1 ? (AR() ? 'الغلاف الخلفي' : 'Back cover') : (AR() ? 'صفحة ' : 'Page ') + i + (portrait || i === n - 2 ? '' : '–' + (i + 1));
+    count.textContent = label;
+    document.getElementById('nbPrev').disabled = i === 0;
+    document.getElementById('nbNext').disabled = i >= n - 1;
+  }
+
+  function buildBook(at) {
+    if (book) { try { book.destroy(); } catch (e) {} book = null; }
+    host.innerHTML = '';
+    var el = document.createElement('div');
+    el.className = 'nb-book';
+    el.innerHTML = NB.map(function (p, i) { return pageHTML(p, i, NB.length); }).join('');
+    host.appendChild(el);
+    el.querySelectorAll('.pg-in').forEach(function (n) { n.dir = AR() ? 'rtl' : 'ltr'; });
+    if (!window.St || !window.St.PageFlip) { el.classList.add('nb-fallback'); return; }
+    book = new St.PageFlip(el, {
+      width: 460, height: 640, size: 'stretch',
+      minWidth: 260, maxWidth: 560, minHeight: 360, maxHeight: 780,
+      showCover: true, drawShadow: true, maxShadowOpacity: .45,
+      flippingTime: 1100, usePortrait: true, mobileScrollSupport: true,
+      disableFlipByClick: true, showPageCorners: true, startPage: at || 0
     });
-    prevBtn.disabled = page === 0;
-    nextBtn.disabled = page === n - 1;
-    document.getElementById('readerCount').textContent = String(page + 1).padStart(2, '0') + ' / ' + String(n).padStart(2, '0');
+    book.loadFromHTML(el.querySelectorAll('.nb-page'));
+    book.on('flip', function (e) { place(e.data); });
+    book.on('changeOrientation', function () { place(book.getCurrentPageIndex()); });
+    place(book.getCurrentPageIndex());
   }
 
-  function go(dir) {
-    var to = page + dir;
-    if (busy || to < 0 || to >= leaves.length) return;
-    busy = true;
-    var leaf = dir > 0 ? leaves[page] : leaves[to];
-    // keep the moving leaf on top while it turns
-    leaf.style.zIndex = 999;
-    leaf.style.visibility = '';
-    void leaf.offsetWidth;
-    leaf.classList.add('turning');
-    page = to;
-    leaf.classList.toggle('turned', dir > 0);
-    setTimeout(function () {
-      leaf.classList.remove('turning');
-      layout(false);
-      busy = false;
-    }, 1050);
-    document.getElementById('readerCount').textContent = String(page + 1).padStart(2, '0') + ' / ' + String(leaves.length).padStart(2, '0');
-    prevBtn.disabled = page === 0; nextBtn.disabled = page === leaves.length - 1;
-  }
-
-  function openIssue(key) {
-    lastFocus = document.activeElement;
-    renderBook(key, 0);
-    reader.hidden = false;
-    document.body.classList.add('lock-scroll');
-    requestAnimationFrame(function () { reader.classList.add('open'); });
-    document.getElementById('readerClose').focus();
-  }
-  function closeIssue() {
-    reader.classList.remove('open');
-    document.body.classList.remove('lock-scroll');
-    setTimeout(function () { reader.hidden = true; book.innerHTML = ''; current = null; }, 400);
-    if (lastFocus) lastFocus.focus();
-  }
-
-  document.querySelectorAll('button.issue').forEach(function (b) {
-    b.addEventListener('click', function () { openIssue(b.getAttribute('data-project')); });
-  });
-  document.getElementById('readerClose').addEventListener('click', closeIssue);
-  prevBtn.addEventListener('click', function () { go(-1); });
-  nextBtn.addEventListener('click', function () { go(1); });
-
-  // scroll to turn
-  var wheelAcc = 0, wheelT;
-  reader.addEventListener('wheel', function (e) {
-    e.preventDefault();
-    if (busy) return;
-    wheelAcc += Math.abs(e.deltaY) > Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    clearTimeout(wheelT);
-    wheelT = setTimeout(function () { wheelAcc = 0; }, 180);
-    if (Math.abs(wheelAcc) > 40) { go(wheelAcc > 0 ? 1 : -1); wheelAcc = 0; }
-  }, { passive: false });
-
-  // swipe to turn (vertical or horizontal)
-  var sx = 0, sy = 0, moved = false;
-  book.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; moved = false; }, { passive: true });
-  book.addEventListener('touchmove', function (e) { e.preventDefault(); moved = true; }, { passive: false });
-  book.addEventListener('touchend', function (e) {
-    if (!moved) return;
-    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    var rtl = root.dir === 'rtl';
-    if (Math.abs(dy) > Math.abs(dx) && Math.abs(dy) > 40) go(dy < 0 ? 1 : -1);
-    else if (Math.abs(dx) > 40) go((dx < 0) !== rtl ? 1 : -1);
-  });
-
-  // clicks inside the book
-  book.addEventListener('click', function (e) {
-    var act = e.target.closest('[data-act]');
-    if (act) {
-      if (act.dataset.act === 'gallery') openLb(0);
-      if (act.dataset.act === 'next-issue') renderBook(act.dataset.to, 0);
-      return;
-    }
-    var img = e.target.closest('img[data-src]');
-    if (img) {
-      var g = ISSUES[current].gallery, src = img.getAttribute('data-src');
-      var idx = g.findIndex(function (x) { return x.src === src; });
-      openLb(idx < 0 ? 0 : idx);
-    }
+  document.getElementById('nbPrev').addEventListener('click', function () { if (book) book.flipPrev('bottom'); });
+  document.getElementById('nbNext').addEventListener('click', function () { if (book) book.flipNext('bottom'); });
+  host.addEventListener('click', function (e) {
+    var s = e.target.closest('.nb-sticker');
+    if (!s) return;
+    var g = GAL[s.dataset.g] || [], idx = 0;
+    g.forEach(function (x, k) { if (x.src === s.dataset.src) idx = k; });
+    openLb(s.dataset.g, idx);
   });
 
   /* ---------- lightbox ---------- */
   var lb = document.getElementById('lightbox'), lbImg = document.getElementById('lbImg'), lbCap = document.getElementById('lbCap'), lbStrip = document.getElementById('lbStrip');
-  var lbOpen = false, lbIndex = 0;
-  function openLb(i) {
-    var g = ISSUES[current].gallery;
+  var lbOpen = false, lbIndex = 0, lbSet = null, lastFocus = null;
+  function openLb(set, i) {
+    lbSet = set; lastFocus = document.activeElement;
+    var g = GAL[set];
     lbStrip.innerHTML = g.map(function (x, k) { return '<button type="button" data-k="' + k + '" aria-label="' + esc(L(x)) + '"><img src="' + x.src + '" alt="" loading="lazy"></button>'; }).join('');
     lb.hidden = false; lbOpen = true;
+    document.body.classList.add('lock-scroll');
     requestAnimationFrame(function () { lb.classList.add('open'); });
     showLb(i);
     document.getElementById('lbClose').focus();
   }
   function showLb(i) {
-    var g = ISSUES[current].gallery;
+    var g = GAL[lbSet];
     lbIndex = (i + g.length) % g.length;
     lbImg.style.animation = 'none'; void lbImg.offsetWidth; lbImg.style.animation = '';
     lbImg.src = g[lbIndex].src; lbImg.alt = L(g[lbIndex]);
@@ -256,36 +194,41 @@
     Array.prototype.forEach.call(lbStrip.children, function (b, k) { b.classList.toggle('on', k === lbIndex); });
     var on = lbStrip.children[lbIndex]; if (on) on.scrollIntoView({ block: 'nearest', inline: 'center' });
   }
-  function closeLb() { lb.classList.remove('open'); lbOpen = false; setTimeout(function () { lb.hidden = true; }, 300); }
+  function closeLb() {
+    lb.classList.remove('open'); lbOpen = false;
+    document.body.classList.remove('lock-scroll');
+    setTimeout(function () { lb.hidden = true; }, 300);
+    if (lastFocus) lastFocus.focus();
+  }
   document.getElementById('lbClose').addEventListener('click', closeLb);
   document.getElementById('lbPrev').addEventListener('click', function () { showLb(lbIndex - 1); });
   document.getElementById('lbNext').addEventListener('click', function () { showLb(lbIndex + 1); });
   lbStrip.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) showLb(+b.dataset.k); });
   lb.addEventListener('click', function (e) { if (e.target === lb) closeLb(); });
-  lb.addEventListener('wheel', function (e) { e.preventDefault(); e.stopPropagation(); }, { passive: false });
   var lx = 0;
   lb.addEventListener('touchstart', function (e) { lx = e.touches[0].clientX; }, { passive: true });
   lb.addEventListener('touchend', function (e) {
     var dx = e.changedTouches[0].clientX - lx; if (Math.abs(dx) < 40) return;
-    var fwd = (dx < 0) !== (root.dir === 'rtl'); showLb(lbIndex + (fwd ? 1 : -1));
+    showLb(lbIndex + ((dx < 0) !== AR() ? 1 : -1));
   });
 
   /* ---------- keys ---------- */
   document.addEventListener('keydown', function (e) {
-    var rtl = root.dir === 'rtl';
     if (lbOpen) {
       if (e.key === 'Escape') closeLb();
-      if (e.key === 'ArrowRight') showLb(lbIndex + (rtl ? -1 : 1));
-      if (e.key === 'ArrowLeft') showLb(lbIndex + (rtl ? 1 : -1));
+      if (e.key === 'ArrowRight') showLb(lbIndex + (AR() ? -1 : 1));
+      if (e.key === 'ArrowLeft') showLb(lbIndex + (AR() ? 1 : -1));
       return;
     }
-    if (!current) return;
-    if (e.key === 'Escape') closeIssue();
-    if (e.key === 'ArrowRight') go(rtl ? -1 : 1);
-    if (e.key === 'ArrowLeft') go(rtl ? 1 : -1);
-    if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); go(1); }
-    if (e.key === 'ArrowUp' || e.key === 'PageUp') { e.preventDefault(); go(-1); }
+    if (!book) return;
+    var r = document.getElementById('works').getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    if (e.key === 'ArrowRight') book.flipNext('bottom');
+    if (e.key === 'ArrowLeft') book.flipPrev('bottom');
   });
 
-  applyLang();
+  applyLang(true);
+  buildBook(0);
+  var rt;
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (book) place(book.getCurrentPageIndex()); }, 200); });
 })();
