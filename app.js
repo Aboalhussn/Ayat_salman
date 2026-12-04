@@ -89,7 +89,10 @@
           '</div></div>';
       case 'back':
         return '<div class="nb-page nb-cover nb-backcover" data-density="hard"><div class="cover-in">' +
-          '<div class="cover-label label-c"><img src="assets/img/logo-mark.png" alt="" draggable="false"><span>آيات سلمان · Ayat Salman</span></div>' +
+          '<img class="cover-art" src="assets/img/cover.jpg" alt="" draggable="false">' +
+          '<div class="cover-label label-a"><img src="assets/img/logo-full.png" alt="Ayat Salman — Graphic Designer" draggable="false">' +
+          '<span class="cl-line">' + (AR() ? 'آيات سلمان — دفتر الأعمال ٢٠٢٦' : 'Portfolio Notebook — 2026') + '</span></div>' +
+          '<div class="cover-label label-b"><span>' + (AR() ? 'شكراً للتصفح' : 'Thank you for reading') + '</span></div>' +
           '</div></div>';
       case 'endpaper':
         return '<div class="nb-page nb-endpaper"><div class="ep-in"></div></div>';
@@ -128,7 +131,7 @@
   }
 
   var host = document.getElementById('nbHost'), shift = document.getElementById('nbShift');
-  var book = null, count = document.getElementById('nbCount');
+  var builtH = 0, book = null, count = document.getElementById('nbCount');
 
   function place(i) {
     var n = NB.length, portrait = book && book.getOrientation && book.getOrientation() === 'portrait';
@@ -151,9 +154,16 @@
     host.appendChild(el);
     el.querySelectorAll('.pg-in').forEach(function (n) { n.dir = AR() ? 'rtl' : 'ltr'; });
     if (!window.St || !window.St.PageFlip) { el.classList.add('nb-fallback'); return; }
+    // fit the whole notebook (plus its buttons) inside the screen height
+    var maxH = Math.max(340, Math.min(700, window.innerHeight - 150));
+    var maxW = Math.round(maxH * 460 / 640);
+    var wide = window.innerWidth > 700;
+    host.style.maxWidth = wide ? (maxW * 2) + 'px' : '';
+    host.style.margin = '0 auto';
+    builtH = window.innerHeight;
     book = new St.PageFlip(el, {
       width: 460, height: 640, size: 'stretch',
-      minWidth: 260, maxWidth: 560, minHeight: 360, maxHeight: 780,
+      minWidth: 240, maxWidth: maxW, minHeight: 333, maxHeight: maxH,
       showCover: true, drawShadow: true, maxShadowOpacity: .45,
       flippingTime: 1100, usePortrait: true, mobileScrollSupport: true,
       disableFlipByClick: true, showPageCorners: true, startPage: at || 0
@@ -164,7 +174,23 @@
     place(book.getCurrentPageIndex());
   }
 
-  document.getElementById('nbPrev').addEventListener('click', function () { if (book) book.flipPrev('bottom'); });
+  function goPrev() {
+    if (!book) return;
+    var i = book.getCurrentPageIndex();
+    if (i === 0) return;
+    if (book.getOrientation() === 'portrait') {
+      // page-flip's animated backward turn does nothing in single-page (phone) mode,
+      // so jump back and swing the previous page in like a turning leaf
+      book.turnToPrevPage();
+      place(book.getCurrentPageIndex());
+      var blk = host.querySelector('.stf__block');
+      if (blk && blk.animate) blk.animate([
+        { transform: 'perspective(1800px) rotateY(-96deg)', transformOrigin: 'left center', opacity: .6 },
+        { transform: 'perspective(1800px) rotateY(0deg)', transformOrigin: 'left center', opacity: 1 }
+      ], { duration: 750, easing: 'cubic-bezier(.2,.7,.2,1)' });
+    } else book.flipPrev('top');
+  }
+  document.getElementById('nbPrev').addEventListener('click', goPrev);
   document.getElementById('nbNext').addEventListener('click', function () { if (book) book.flipNext('bottom'); });
   host.addEventListener('click', function (e) {
     var s = e.target.closest('.nb-sticker');
@@ -226,11 +252,15 @@
     var r = document.getElementById('works').getBoundingClientRect();
     if (r.bottom < 0 || r.top > window.innerHeight) return;
     if (e.key === 'ArrowRight') book.flipNext('bottom');
-    if (e.key === 'ArrowLeft') book.flipPrev('bottom');
+    if (e.key === 'ArrowLeft') goPrev();
   });
 
   applyLang(true);
   buildBook(0);
   var rt;
-  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () { if (book) place(book.getCurrentPageIndex()); }, 200); });
+  window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(function () {
+    if (!book) return;
+    if (Math.abs(window.innerHeight - builtH) > 60) buildBook(book.getCurrentPageIndex());
+    else place(book.getCurrentPageIndex());
+  }, 250); });
 })();
