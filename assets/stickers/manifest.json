@@ -1,0 +1,53 @@
+{
+  "stickers": [
+    {
+      "file": "assets/stickers/cape.png",
+      "width": 493,
+      "height": 761,
+      "bytes": 83946,
+      "description": "Model in striped fur cape walking, carrying a bindle on a stick (from painted-mural editorial)."
+    },
+    {
+      "file": "assets/stickers/frame-portrait.png",
+      "width": 723,
+      "height": 848,
+      "bytes": 307133,
+      "description": "Portrait of a woman inside a painted floral frame, cut as one frame-shaped sticker."
+    },
+    {
+      "file": "assets/stickers/flower-girl.png",
+      "width": 248,
+      "height": 822,
+      "bytes": 65619,
+      "description": "Woman in black skirt and lace off-shoulder top, arms crossed, standing."
+    },
+    {
+      "file": "assets/stickers/flower-jug.png",
+      "width": 414,
+      "height": 694,
+      "bytes": 122091,
+      "description": "Green painted jug with a bouquet of wildflowers (cornflowers, daisies, carnations)."
+    },
+    {
+      "file": "assets/stickers/collage.png",
+      "width": 743,
+      "height": 898,
+      "bytes": 327488,
+      "description": "Paper collage cluster: carpet-pattern frame, bearded man, woman in headscarf, pomegranates, cherries, vine leaves, dagger."
+    },
+    {
+      "file": "assets/stickers/swallow.png",
+      "width": 682,
+      "height": 900,
+      "bytes": 190596,
+      "description": "Woman in white holding a large blue swallow cutout."
+    },
+    {
+      "file": "assets/stickers/cranes.png",
+      "width": 698,
+      "height": 860,
+      "bytes": 226542,
+      "description": "Person in tan coat carrying a pole with two birdcages, with two painted crane cutouts."
+    }
+  ]
+}

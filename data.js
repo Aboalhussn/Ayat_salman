@@ -190,14 +190,16 @@ window.NOTEBOOK = [
     { t: 'text', x: 8, y: 62, w: 40,
       en: 'Values — cultural heritage, authenticity and discovery; easy access, communication and trust.',
       ar: 'القيم — التراث الثقافي والأصالة والاكتشاف، وسهولة الوصول والتواصل والثقة.' },
-    { t: 'hand', x: 52, y: 70, en: 'Babylon · Samarra · Nineveh', ar: 'بابل · سامراء · نينوى' }
+    { t: 'deco', f: 'frame-portrait', x: 60, y: 48, w: 30, r: 5 },
+    { t: 'hand', x: 10, y: 88, en: 'Babylon · Samarra · Nineveh', ar: 'بابل · سامراء · نينوى' }
   ]},
   { kind: 'page', items: [
     { t: 'sticker', g: 'tripguide', src: 'assets/tg/mockup.jpg', x: 7, y: 10, w: 86, r: -1.5, tape: 1 },
     { t: 'text', x: 10, y: 66, w: 52,
       en: 'The identity carried into the app: the plane icon, the bright blue “guide” and the saffron arrow on every screen.',
       ar: 'الهوية داخل التطبيق: أيقونة الطائرة، وكلمة guide بالأزرق الفاتح، والسهم الزعفراني بكل شاشة.' },
-    { t: 'hand', x: 52, y: 88, en: 'your guide to your journey', ar: 'دليلك برحلتك' }
+    { t: 'deco', f: 'cranes', x: 70, y: 60, w: 24, r: 3 },
+    { t: 'hand', x: 12, y: 88, en: 'your guide to your journey', ar: 'دليلك برحلتك' }
   ]},
 
   { kind: 'continued' },

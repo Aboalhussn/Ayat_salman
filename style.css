@@ -217,7 +217,7 @@ body.lock-scroll{overflow:hidden}
 .cover-in{position:absolute;inset:0;overflow:hidden;border-radius:0 6px 6px 0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset 8px 0 14px -6px rgba(0,0,0,.45)}
 .nb-backcover .cover-in{border-radius:6px 0 0 6px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.25),inset -8px 0 14px -6px rgba(0,0,0,.45)}
 .cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.nb-backcover .cover-art{filter:saturate(.6) brightness(.92);transform:scaleX(-1)}
+.nb-backcover .cover-in{background:radial-gradient(circle at 30% 20%,#5A3A28,#3A251A 70%)}
 .cover-label{position:absolute;background:#FCFBF7;box-shadow:0 .6cqw 1.8cqw rgba(0,0,0,.28);display:flex;flex-direction:column;align-items:center}
 .cover-label::before{content:"";position:absolute;inset:1.4cqw;border:1px solid rgba(74,46,31,.45);pointer-events:none}
 .label-a{left:3%;right:5%;bottom:6%;min-height:30%;justify-content:center;padding:4cqw 5cqw 3.4cqw;gap:1.6cqw;transform:rotate(-1.2deg)}
@@ -245,3 +245,16 @@ body.lock-scroll{overflow:hidden}
 .nb-fallback{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
 .nb-fallback .nb-page{position:relative;aspect-ratio:460/640}
 html[dir=rtl] .contact-links a em{text-align:right}
+
+/* decorative stickers */
+.hero,.works,.about,.contact{position:relative}
+.deco{position:absolute;z-index:0;height:auto;pointer-events:none;transform:rotate(var(--r,0deg)) translateY(var(--py,0px));filter:drop-shadow(0 2px 3px rgba(22,19,15,.18)) drop-shadow(0 10px 16px rgba(22,19,15,.16));animation:bob 9s ease-in-out infinite;will-change:transform}
+.deco.dark{filter:drop-shadow(0 2px 3px rgba(0,0,0,.4)) drop-shadow(0 12px 20px rgba(0,0,0,.35))}
+.deco:nth-of-type(2n){animation-duration:11s;animation-delay:-3s}
+@keyframes bob{50%{translate:0 -8px}}
+.hero>*:not(.deco),.works>*:not(.deco),.about>*:not(.deco),.contact>*:not(.deco){position:relative;z-index:1}
+.hero>.ticker{z-index:1}
+@media (max-width:1279px){.deco.d-xl{display:none}}
+@media (max-width:1023px){.deco.d-lg{display:none}}
+@media (prefers-reduced-motion:reduce){.deco{animation:none}}
+.nb-deco{position:absolute;height:auto;pointer-events:none;filter:drop-shadow(0 .4cqw .6cqw rgba(0,0,0,.18)) drop-shadow(0 1.4cqw 2.4cqw rgba(0,0,0,.14));z-index:1}

@@ -58,6 +58,8 @@
         return '<span class="nb-tag" style="' + pos(it) + '">' + esc(L(it)) + '</span>';
       case 'text':
         return '<p class="nb-text" style="' + pos(it) + '">' + esc(L(it)).replace(/\n/g, '<br>') + '</p>';
+      case 'deco':
+        return '<img class="nb-deco" src="assets/stickers/' + it.f + '.png" alt="" aria-hidden="true" draggable="false" style="' + pos(it) + 'transform:rotate(' + (it.r || 0) + 'deg)">';
       case 'hand':
         return '<span class="nb-hand" style="' + pos(it) + '">' + esc(L(it)) + '</span>';
       case 'swatches':
@@ -87,7 +89,6 @@
           '</div></div>';
       case 'back':
         return '<div class="nb-page nb-cover nb-backcover" data-density="hard"><div class="cover-in">' +
-          '<img class="cover-art" src="assets/img/cover.jpg" alt="" draggable="false">' +
           '<div class="cover-label label-c"><img src="assets/img/logo-mark.png" alt="" draggable="false"><span>آيات سلمان · Ayat Salman</span></div>' +
           '</div></div>';
       case 'endpaper':
@@ -100,15 +101,16 @@
           '<li><span>' + (AR() ? 'سنبلة — هوية بصرية' : 'Sunbula — brand identity') + '</span><i></i><b>03</b></li>' +
           '<li><span>' + (AR() ? 'Trip Guide — الاسم والشعار والهوية' : 'Trip Guide — name, logo & identity') + '</span><i></i><b>07</b></li>' +
           '<li><span>' + (AR() ? 'يتبع…' : 'To be continued…') + '</span><i></i><b>11</b></li>' +
-          '</ol>' +
+          '</ol>' + item({ t: 'deco', f: 'swallow', x: 66, y: 24, w: 24, r: 8 }) +
           '<button type="button" class="nb-sticker pad" data-g="sunbula" data-src="assets/sb/logo-cream.jpg" aria-label="Sunbula logo" style="' + pos({ x: 12, y: 66, w: 34 }) + 'transform:rotate(-5deg)"><img src="assets/sb/logo-cream.jpg" alt="" draggable="false"></button>' +
           '<button type="button" class="nb-sticker pad" data-g="tripguide" data-src="assets/img/tg_logo.png" aria-label="Trip Guide logo" style="' + pos({ x: 52, y: 70, w: 38 }) + 'transform:rotate(4deg)"><i class="tape" aria-hidden="true"></i><img src="assets/img/tg_logo.png" alt="" draggable="false"></button>' +
           num + '</div></div>';
       case 'continued':
         return '<div class="nb-page"><div class="pg-in">' +
-          '<h3 class="nb-title' + (AR() ? ' ar' : '') + '" style="' + pos({ x: 9, y: 30 }) + '">' + (AR() ? 'يتبع…' : 'To be continued…') + '</h3>' +
-          '<p class="nb-text" style="' + pos({ x: 10, y: 50, w: 70 }) + '">' + (AR() ? 'صفحات جديدة قيد الرسم — هويات بصرية جديدة بالطريق.' : 'New pages are being drawn — more identities are on the way.') + '</p>' +
-          '<img class="nb-doodle" src="assets/img/logo-mark.png" alt="" style="' + pos({ x: 30, y: 66, w: 40 }) + '" draggable="false">' +
+          '<h3 class="nb-title' + (AR() ? ' ar' : '') + '" style="' + pos({ x: 9, y: 12 }) + 'font-size:' + (AR() ? 11 : 12) + 'cqw">' + (AR() ? 'يتبع…' : 'To be continued…') + '</h3>' +
+          '<p class="nb-text" style="' + pos({ x: 10, y: 62, w: 48 }) + '">' + (AR() ? 'صفحات جديدة قيد الرسم — هويات بصرية جديدة بالطريق.' : 'New pages are being drawn — more identities are on the way.') + '</p>' +
+          '<img class="nb-doodle" src="assets/img/logo-mark.png" alt="" style="' + pos({ x: 10, y: 76, w: 30 }) + '" draggable="false">' +
+          item({ t: 'deco', f: 'collage', x: 56, y: 26, w: 32, r: -5 }) + item({ t: 'deco', f: 'flower-girl', x: 76, y: 64, w: 12, r: 4 }) +
           num + '</div></div>';
       case 'contact':
         return '<div class="nb-page"><div class="pg-in">' +
@@ -119,7 +121,7 @@
           '<a href="https://www.instagram.com/fullmond_" target="_blank" rel="noopener"><i class="nbi">' + IC.ig + '</i>Instagram <em dir="ltr">@fullmond_</em></a>' +
           '<a href="https://www.linkedin.com/in/ayat-salman-0b1a9b446" target="_blank" rel="noopener"><i class="nbi">' + IC.li + '</i>LinkedIn <em dir="ltr">Ayat Salman</em></a>' +
           '<a href="assets/Ayat_Salman_Hassun_CV.pdf" download><i class="nbi">' + IC.cv + '</i>' + (AR() ? 'السيرة الذاتية' : 'Curriculum vitae') + ' <em>PDF ↓</em></a>' +
-          '</div>' + num + '</div></div>';
+          '</div>' + '' + num + '</div></div>';
       default:
         return '<div class="nb-page"><div class="pg-in">' + p.items.map(item).join('') + num + '</div></div>';
     }
